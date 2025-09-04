@@ -1,0 +1,22 @@
+on: workflow_dispatch
+
+jobs:
+  launch-ec2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AKIAVCMBZ7TNJBUBTM6G}}
+          aws-secret-access-key: ${{ secrets.ZYjPG4WfDYZIg4Y7aKaQ/k6Nd8/m8Fmv29fDYJva}}
+          aws-region: ${{ secrets.ap-south-1 }}
+
+      - name: Launch EC2 instance
+        run: |
+          aws ec2 run-instances \
+            --image-id ami-0861f4e788f5069dd \
+            --count 1 \
+            --instance-type t2.micro \
+            --key-name pemfile 
+            
+            
