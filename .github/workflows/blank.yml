@@ -2,7 +2,7 @@ on: workflow_dispatch
 
 jobs:
   launch-ec2:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04latest
     steps:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
